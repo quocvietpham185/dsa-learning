@@ -1,0 +1,568 @@
+/* App Component Specific CSS Styles */
+
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+/* Sidebar Dashboard / Analytics Layout */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stats-card {
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.stats-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.brand-title {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a5b4fc, #e9d5ff, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-group {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  font-size: 14px;
+}
+.stat-label {
+  color: var(--text-secondary);
+}
+.stat-value {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Spaced Repetition Card Deck Section */
+.srs-deck-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.due-badge {
+  background: var(--color-warning);
+  color: #000;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  animation: pulseGlow 2s infinite;
+}
+
+.srs-card-container {
+  padding: 20px;
+  position: relative;
+  background: hsla(240, 10%, 15%, 0.4);
+  border-radius: 12px;
+  border: 1px dashed var(--border-color);
+}
+.srs-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.srs-card-type {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+.srs-type-theory {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+}
+.srs-type-practice {
+  background: rgba(168, 85, 247, 0.15);
+  color: #d8b4fe;
+}
+.srs-rating-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+}
+.srs-rate-btn {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 0;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.srs-rate-btn:hover {
+  background: var(--color-primary);
+}
+
+/* Roadmap Grid tree style */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.roadmap-header {
+  margin-bottom: 8px;
+}
+.roadmap-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* Snake Path Timeline Nodes */
+.roadmap-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 20px 0;
+}
+.roadmap-tree::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary), var(--border-color));
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.roadmap-node-container {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 40px;
+  z-index: 1;
+}
+
+.roadmap-node-card {
+  width: 400px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Alternating layout offset */
+.roadmap-node-container:nth-child(odd) {
+  justify-content: flex-start;
+  padding-left: 10%;
+}
+.roadmap-node-container:nth-child(even) {
+  justify-content: flex-end;
+  padding-right: 10%;
+}
+
+/* Status variants of roadmap node */
+.node-status-completed {
+  border-color: var(--color-success);
+}
+.node-status-completed:hover {
+  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.15), 0 0 10px var(--color-success-glow);
+}
+.node-status-unlocked {
+  border-color: var(--color-primary);
+  animation: pulseGlow 4s infinite;
+}
+.node-status-locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.node-status-locked:hover {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.node-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: hsla(240, 10%, 15%, 0.8);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.node-status-completed .node-icon-wrapper {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.node-status-unlocked .node-icon-wrapper {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.node-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.node-seq {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.node-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 2px;
+  color: #fff;
+}
+.node-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.node-progress-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+.progress-badge-completed {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+.progress-badge-unlocked {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+}
+.progress-badge-locked {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-muted);
+}
+
+/* Theory Viewer Slide overlay panel */
+.detail-view {
+  padding: 32px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+}
+
+.detail-nav-back {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  transition: color 0.2s;
+}
+.detail-nav-back:hover {
+  color: var(--color-secondary);
+}
+
+.theory-markdown-container {
+  line-height: 1.7;
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+}
+.theory-markdown-container h1 { font-size: 24px; margin-bottom: 16px; color: #fff; }
+.theory-markdown-container h2 { font-size: 20px; margin-top: 24px; margin-bottom: 12px; color: #fff; }
+.theory-markdown-container h3 { font-size: 17px; margin-top: 18px; margin-bottom: 8px; color: #fff; }
+.theory-markdown-container p { margin-bottom: 16px; color: var(--text-secondary); }
+.theory-markdown-container ul { padding-left: 24px; margin-bottom: 16px; }
+.theory-markdown-container li { margin-bottom: 8px; color: var(--text-secondary); }
+.theory-markdown-container pre {
+  background: #09090b;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin: 16px 0;
+}
+.theory-markdown-container code {
+  font-family: var(--font-mono);
+  background: hsla(240, 10%, 15%, 0.6);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #f472b6;
+}
+
+/* Pre-generated Static Visualizer panel inside Theory */
+.visualizer-card {
+  padding: 24px;
+  margin-bottom: 32px;
+  background: hsla(240, 10%, 12%, 0.8);
+}
+.vis-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vis-box-array {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.vis-box-element {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  background: #18181b;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  transition: transform 0.2s;
+}
+.vis-box-element.active {
+  border-color: var(--color-primary);
+  background: rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 15px var(--color-primary-glow);
+}
+.vis-box-element.highlight {
+  border-color: var(--color-success);
+  background: rgba(16, 185, 129, 0.15);
+  box-shadow: 0 0 15px var(--color-success-glow);
+}
+.vis-box-ptr {
+  position: absolute;
+  top: -24px;
+  font-size: 11px;
+  background: var(--color-secondary);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.vis-step-info {
+  background: #09090b;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  border-left: 4px solid var(--color-primary);
+  margin-bottom: 16px;
+}
+.vis-player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+.vis-player-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.vis-player-btn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.12);
+}
+.vis-player-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Interactive Quiz Session Card */
+.quiz-section {
+  padding: 24px;
+  background: hsla(240, 10%, 12%, 0.8);
+  margin-bottom: 32px;
+}
+.quiz-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #fff;
+}
+.quiz-progress-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.quiz-question-card {
+  margin-bottom: 24px;
+}
+.quiz-question-text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  color: #fff;
+}
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quiz-option-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.quiz-option-item:hover {
+  border-color: var(--text-muted);
+  background: rgba(255,255,255,0.04);
+}
+.quiz-option-item.selected {
+  border-color: var(--color-primary);
+  background: rgba(99, 102, 241, 0.08);
+}
+.quiz-radio {
+  accent-color: var(--color-primary);
+}
+.quiz-explanation {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #34d399;
+  margin-top: 16px;
+}
+
+/* Practice problems view */
+.practice-problems-section {
+  padding: 24px;
+  background: hsla(240, 10%, 12%, 0.8);
+}
+.practice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.practice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.practice-item:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+}
+.practice-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.practice-status-indicator {
+  font-size: 18px;
+}
+.practice-title-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.practice-title-link:hover {
+  color: var(--color-primary);
+}
+.difficulty-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.diff-EASY { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+.diff-MEDIUM { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.diff-HARD { background: rgba(239, 68, 68, 0.15); color: #f87171; }

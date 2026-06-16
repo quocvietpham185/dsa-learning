@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      margin: 0;
+      background: #0f0f12;
+      color: #e4e4e7;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    h3 {
+      margin-top: 0;
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a5b4fc, #e9d5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .status-connected {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .status-disconnected {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .input-group {
+      margin-bottom: 16px;
+    }
+    label {
+      font-size: 11px;
+      color: #a1a1aa;
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: #6366f1;
+    }
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+      transition: opacity 0.2s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      margin-top: 16px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+    .info-label {
+      color: #a1a1aa;
+    }
+    .info-value {
+      font-weight: 600;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <h3>🌱 ALS Companion</h3>
+  
+  <div class="input-group">
+    <label for="backend-url">Backend Server URL</label>
+    <input type="text" id="backend-url" placeholder="http://localhost:8000">
+  </div>
+  
+  <button id="save-btn">Save Server Settings</button>
+  
+  <div class="info-card">
+    <div class="info-row">
+      <span class="info-label">Server connection:</span>
+      <span id="connection-status" class="status-badge status-disconnected">Checking...</span>
+    </div>
+    <div id="stats-container" style="display: none;">
+      <div class="info-row">
+        <span class="info-label">Current active topic:</span>
+        <span class="info-value" id="stat-active-topic">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Topics completed:</span>
+        <span class="info-value" id="stat-completed-topics">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Review queue due:</span>
+        <span class="info-value" id="stat-due-reviews" style="color: #f59e0b;">-</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

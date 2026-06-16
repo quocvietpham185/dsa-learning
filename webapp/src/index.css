@@ -1,0 +1,168 @@
+/* Core Design System — CSS variables and reset rules */
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* HSL Theme Colors */
+  --bg-main: hsl(240, 15%, 6%);
+  --bg-surface: hsla(240, 10%, 10%, 0.75);
+  --bg-surface-hover: hsla(240, 10%, 14%, 0.85);
+  --bg-surface-active: hsla(240, 10%, 16%, 0.95);
+  
+  --border-color: hsla(240, 10%, 20%, 0.4);
+  --border-glow: hsla(250, 85%, 65%, 0.2);
+
+  /* Primary, Accents and Status Colors */
+  --color-primary: hsl(250, 85%, 65%);
+  --color-primary-glow: hsla(250, 85%, 65%, 0.45);
+  --color-secondary: hsl(270, 80%, 60%);
+  --color-secondary-glow: hsla(270, 80%, 60%, 0.4);
+  --color-accent: hsl(290, 80%, 60%);
+  
+  --color-success: hsl(150, 75%, 45%);
+  --color-success-glow: hsla(150, 75%, 45%, 0.3);
+  --color-warning: hsl(40, 95%, 50%);
+  --color-error: hsl(0, 85%, 60%);
+  --color-info: hsl(200, 85%, 55%);
+
+  /* Text Colors */
+  --text-primary: hsl(240, 10%, 95%);
+  --text-secondary: hsl(240, 8%, 70%);
+  --text-muted: hsl(240, 6%, 50%);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.7);
+  
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-main);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253, 60%, 15%, 0.2) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(270, 60%, 15%, 0.15) 0px, transparent 50%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsla(240, 10%, 20%, 0.6);
+  border-radius: 99px;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(240, 10%, 30%, 0.8);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+.glass-panel:hover {
+  border-color: hsla(250, 85%, 65%, 0.25);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 20px var(--border-glow);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.15); }
+  50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.45); }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-normal) forwards;
+}
+
+/* Typography styles */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Utility buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: #fff;
+  border: none;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--color-primary-glow);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--color-primary-glow), 0 0 10px var(--color-secondary-glow);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: hsla(240, 10%, 15%, 0.6);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.btn-secondary:hover {
+  background: hsla(240, 10%, 20%, 0.8);
+  border-color: var(--text-muted);
+}

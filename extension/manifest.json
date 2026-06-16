@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ALS - Algorithm Learning System",
+  "version": "1.0.0",
+  "description": "Logs practice sessions, provides AI explanations and execution step visualizations on LeetCode/NeetCode.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://leetcode.com/*",
+    "https://neetcode.io/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*",
+        "https://neetcode.io/problems/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
